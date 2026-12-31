@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CanaryOS</title>
+<meta name="claude:search" content="The website of CanaryOS, a Linux desktop for PCs that opens Windows software. Shows real screenshots of the desktop, its apps, Game Mode and settings, lists what does not work, and has the ISO download with steps for a USB stick. Canary yellow and dark ink. Product landing page, operating system homepage, distro site.">
+<meta name="description" content="A Linux desktop for PCs that opens Windows software, with Steam, a controller mode and its own apps.">
+<meta property="og:title" content="CanaryOS">
+<meta property="og:description" content="A Linux desktop for PCs that opens Windows software, with Steam, a controller mode and its own apps.">
+<meta property="og:url" content="https://alessiod200.github.io/canaryos-website/">
+<meta property="og:image" content="https://alessiod200.github.io/canaryos-website/img/desk.jpg">
+<link rel="icon" href="img/logo.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{--sun:#ffcb2e;--ink:#0e1116;--card:#1b222c;--text:#eef1f6;--soft:#aab4c4;--beak:#ff7a2f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;color-scheme:dark;background:var(--ink);color:var(--text);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(36px,5vw,52px);line-height:1.05;letter-spacing:-.03em;font-weight:700;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.08;letter-spacing:-.025em;font-weight:700;text-wrap:balance}
+h3{font-size:19px;line-height:1.3}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--beak);outline-offset:3px;border-radius:8px}
+.in{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+.band{padding-block:clamp(56px,8vw,104px)}
+.sun{background:var(--sun);color:#1a1400}
+header{position:sticky;top:0;z-index:5;background:var(--sun);color:#1a1400}
+header .in{display:flex;align-items:center;gap:4px;height:64px}
+header a{text-decoration:none;font-weight:600;font-size:16px;padding:10px 12px;border-radius:10px}
+header .name{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:700;margin-right:auto;padding-left:0}
+header .name img{width:38px}
+header a:not(.name):hover{background:#0002}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:12px 26px;border-radius:14px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none}
+.btn:hover{background:#29313d}
+header .btn{min-height:44px;padding:8px 18px;border-radius:12px;color:#fff}
+.hero{color:#1a1400;padding-top:clamp(28px,4vw,56px);background:linear-gradient(var(--sun) 72%,var(--ink) 72%)}
+.hero .top{display:grid;grid-template-columns:1.25fr 1fr;gap:20px 56px;align-items:end;margin-bottom:clamp(28px,4vw,48px)}
+.hero p{font-size:18px;max-width:34em;margin-bottom:20px}
+.shot{border-radius:clamp(10px,1.6vw,20px);width:100%;border:1px solid #ffffff24}
+.hero .shot{box-shadow:0 30px 70px #0007}
+.lead{color:var(--soft);max-width:62ch;margin-top:14px}
+.sun .lead{color:#3d3000}
+.pair{display:grid;grid-template-columns:5fr 7fr;gap:clamp(28px,5vw,72px);align-items:center}
+.pair+.pair{margin-top:clamp(56px,8vw,104px)}
+.pair.flip{grid-template-columns:7fr 5fr}.flip .pic{order:-1}
+.facts{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:14px}
+.facts li{padding-left:22px;position:relative;color:var(--soft)}
+.facts li::before{content:"";position:absolute;left:0;top:.55em;width:9px;height:9px;border-radius:50%;background:var(--beak)}
+.facts b{color:var(--text);font-weight:600}
+.sun .facts li{color:#3d3000}.sun .facts li::before{background:#1a1400}.sun .facts b{color:#1a1400}
+.strip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:36px max(16px,4vw,calc((100vw - 1240px)/2 + 4vw)) 14px;scrollbar-color:#4a5567 transparent;scroll-padding-inline:max(16px,4vw)}
+.strip figure{margin:0;flex:0 0 min(720px,84vw);scroll-snap-align:start}
+.strip img{aspect-ratio:1.42;object-fit:cover;object-position:top left}
+figcaption{margin-top:14px;color:var(--soft)}figcaption b{color:var(--text)}
+.move{display:flex;gap:10px;margin-top:18px}
+.move button{width:52px;height:48px;border:0;border-radius:14px;background:var(--card);color:var(--text);font-size:20px;cursor:pointer}
+.move button:hover{background:#2b3442}
+.apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:26px 24px;margin-top:44px}
+.apps div{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:start}
+.apps img{width:52px}.apps p{font-size:15px;line-height:1.4;color:var(--soft)}.apps h3{font-size:17px}
+.no{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:28px 40px;margin-top:36px}
+.no p{color:var(--soft);margin-top:4px}
+.get{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px)}
+.box{background:var(--ink);color:var(--text);border-radius:24px;padding:clamp(22px,3vw,36px)}
+.box .ver{font-size:32px;font-weight:700;letter-spacing:-.02em}
+.box dl{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;margin:20px 0 26px}
+.box dt{color:var(--soft)}.box dd{margin:0;overflow-wrap:anywhere}
+.box .btn{background:var(--sun);color:#1a1400;width:100%;justify-content:center}.box .btn:hover{background:#ffe27a}
+.box .btn[aria-disabled]{background:#2b3442;color:var(--text)}
+.box small{display:block;margin-top:14px;font-size:14px;color:var(--soft)}
+ol{margin:26px 0 0;padding:0;list-style:none;counter-reset:n;display:grid;gap:20px}
+ol li{counter-increment:n;display:grid;grid-template-columns:44px 1fr;gap:16px}
+ol li::before{content:counter(n);width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--sun);display:grid;place-items:center;font-weight:700}
+.warn{margin-top:24px;padding:16px 18px;border-radius:14px;background:#1a140014;font-weight:500}
+footer{padding-block:36px;color:var(--soft);font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center}
+footer img{width:34px}
+@media(max-width:860px){.pair,.pair.flip,.get,.hero .top{grid-template-columns:minmax(0,1fr)}.flip .pic{order:0}}
+@media(max-width:640px){header a:not(.name):not(.btn){display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><nav class="in" aria-label="Main">
+<a class="name" href="#top"><img src="img/bird.svg" alt="">CanaryOS</a>
+<a href="#windows">Features</a><a href="#apps">Apps</a><a href="#limits">Limits</a><a class="btn" href="#download">Download</a>
+</nav></header>
+<main id="top">
+<section class="hero"><div class="in">
+<div class="top"><h1>The Linux desktop that opens your Windows software</h1>
+<div><p>Double-click an .exe or .msi and it opens like any other app. Steam, a controller mode and more than twenty apps of its own are already there.</p><a class="btn" href="#download">Get CanaryOS 3.2</a></div></div>
+<img class="shot" src="img/desk.jpg" width="2000" height="1250" alt="The CanaryOS desktop: bar at the top, clock, to-do, calendar and note widgets, a golden wave wallpaper and the dock">
+</div></section>
+
+<section class="band" id="windows"><div class="in">
+<div class="pair"><div><h2>Windows and Mac files open on a double-click</h2>
+<ul class="facts"><li><b>Windows apps</b> run through Proton. Each gets its own private environment, a menu entry and its own icon.</li><li><b>Mac apps are experimental.</b> Apps built on Electron run directly, small ones may work through Darling.</li><li><b>Android apps</b> come from F-Droid, Google Play or an .apk file, on a real Android 13.</li></ul></div>
+<img class="shot pic" src="img/hub.jpg" loading="lazy" width="1600" height="1133" alt="Canary Hub with buttons for Steam, the Store and opening Windows or Mac software"></div>
+<div class="pair flip"><div><h2>Play from the sofa</h2>
+<ul class="facts"><li><b>Game Mode</b> puts Steam, Epic, GOG, Amazon and Windows games on one full-screen home.</li><li><b>Xbox, PlayStation and Switch controllers</b> connect by cable or Bluetooth.</li><li><b>An overlay in every game</b> has volume, a performance display and a frame limit.</li></ul></div>
+<img class="shot pic" src="img/play.jpg" loading="lazy" width="1800" height="1125" alt="Game Mode asks: How do you want to play? With a cable, Bluetooth, or keyboard and mouse"></div>
+</div></section>
+
+<section class="band sun"><div class="in pair"><div><h2>Light by day, dark by night</h2>
+<ul class="facts"><li><b>Automatic</b> changes the whole desktop at the times you choose.</li><li><b>Widgets</b> for the clock, weather, to-do, timers, music and photos stand anywhere you like.</li><li><b>Four wallpapers</b> of our own, each in a light and a dark version.</li></ul></div>
+<img class="shot pic" src="img/light.jpg" loading="lazy" width="2000" height="1250" alt="CanaryOS in light mode with the Files app open"></div></section>
+
+<section class="band" style="padding-bottom:0"><div class="in"><h2>A closer look</h2></div>
+<div class="strip" id="strip" tabindex="0" aria-label="Screenshots"></div>
+<div class="in move"><button id="prev" aria-label="Previous picture">←</button><button id="next" aria-label="Next picture">→</button></div></section>
+
+<section class="band" id="apps"><div class="in"><h2>One family of apps</h2>
+<p class="lead">Made for CanaryOS, in one design, and ready the first time you sign in.</p>
+<div class="apps" id="list"></div></div></section>
+
+<section class="band" id="limits" style="background:#161b22"><div class="in"><h2>What does not work</h2>
+<p class="lead">Better to know before you install.</p>
+<div class="no">
+<div><h3>Valorant, League of Legends</h3><p>Their anti-cheat only accepts real Windows. GTA V plays in story mode, not online.</p></div>
+<div><h3>Adobe Creative Cloud, current Microsoft Office</h3><p>Unreliable in Proton.</p></div>
+<div><h3>Most large Mac apps</h3><p>Final Cut, Logic and Xcode need Apple's own frameworks. Apps made only for Apple silicon do not run.</p></div>
+<div><h3>Apple silicon Macs</h3><p>CanaryOS installs on 64-bit Intel and AMD PCs.</p></div>
+</div></div></section>
+
+<section class="band sun" id="download"><div class="in get">
+<div class="box"><p class="ver">CanaryOS 3.2</p>
+<dl><dt>Size</dt><dd id="size"></dd><dt>Runs on</dt><dd>64-bit Intel and AMD PCs, with or without Secure Boot</dd><dt>Disk</dt><dd>25 GB or more</dd><dt>Graphics</dt><dd>AMD, Intel, and NVIDIA from the GTX 900 series on</dd><dt>Based on</dt><dd>Ubuntu 26.04 LTS</dd><dt>SHA-256</dt><dd id="sum" style="font-size:14px"></dd></dl>
+<a class="btn" id="iso"></a><small id="hint"></small></div>
+<div><h2>Put it on a USB stick</h2>
+<ol><li><div><h3>Write the ISO</h3>Use <a href="https://etcher.balena.io">balenaEtcher</a> on Windows, Mac or Linux, with a stick of 8 GB or more.</div></li>
+<li><div><h3>Start the PC from the stick</h3>Usually with F12, F11 or Esc when it switches on.</div></li>
+<li><div><h3>Try it, then install</h3>Look around first. When you like it, open Install CanaryOS.</div></li></ol>
+<p class="warn">Back up first. Writing the stick erases the stick, and “Use the whole disk” erases the disk you choose.</p></div>
+</div></section>
+</main>
+<footer><div class="in"><img src="img/bird.svg" alt=""><span>CanaryOS</span><span>Windows, Steam, Android and other names belong to their owners.</span></div></footer>
+<script>{
+// Put the public address of the ISO in url; the button switches on by itself.
+const iso={url:"https://drive.google.com/file/d/15AEud4pKMudSfYJTdwo2kbIWRphN-H6z/view",size:"4.7 GB",sha256:"dc76f30cb17dee7125e29ba56920772b78cc6da3f46de80315c51db6b8e6fed9"};
+const $=i=>document.getElementById(i);
+$("size").textContent=iso.size;$("sum").textContent=iso.sha256;
+if(iso.url){$("iso").href=iso.url;$("iso").textContent="Download the ISO";$("hint").textContent="Opens Google Drive. Google cannot scan a file this large for viruses and says so; choose Download anyway. Compare the SHA-256 afterwards to be sure the file is complete."}
+else{$("iso").setAttribute("aria-disabled","true");$("iso").textContent="Download not open yet";$("hint").textContent="The download address follows here."}
+$("strip").innerHTML=[
+["apps","App launcher","Search apps, settings and files in one place."],
+["web","Store","About 3,400 Linux apps, plus websites as apps with their own window."],
+["android","Android in the Store","Free apps from F-Droid, without an account."],
+["settings","Settings","Look, sound, screens, Bluetooth and the rest."],
+["dev","For developers","VS Code, .NET, Rust, Python, containers and Swift, one click each."],
+["calendar","Calendar","Day, week and month, with your online accounts."],
+["browser","Canary Browser","Built on Firefox, with an ad blocker inside."],
+["photos","Photos","Your pictures here, and those in iCloud."],
+["text","Text","Notes and code, in colour."],
+["welcome","Welcome","Set up look, internet, Bluetooth and apps in a minute."]
+].map(([f,t,d])=>`<figure><img class="shot" src="img/${f}.jpg" loading="lazy" alt="Screenshot: ${t}"><figcaption><b>${t}.</b> ${d}</figcaption></figure>`).join("");
+const go=d=>$("strip").scrollBy({left:d*($("strip").firstChild.offsetWidth+18),behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
+$("prev").onclick=()=>go(-1);$("next").onclick=()=>go(1);
+$("list").innerHTML=[
+["store","Store","Install, update and remove apps"],["files","Files","Folders, NAS drives and Google Drive"],["browser","Browser","Ad blocker inside, private defaults"],["play","Game Mode","All your games, with a controller"],
+["mail","Mail","iCloud, Gmail and others"],["calendar","Calendar","Events and reminders"],["weather","Weather","Forecasts, no account needed"],["photos","Photos","This PC and iCloud"],
+["player","Player","Film and music"],["reader","Reader","PDF files"],["text","Text","Notes and code"],["terminal","Terminal","Tabs, colours and find"],
+["mac","Mac Link","Use Xcode on a Mac you own"],["settings","Settings","AirPods and shared clipboard too"],["disks","Disks","Drives and partitions"],["check","PC Check","Is everything in order?"],
+["activity","Activity","What the PC is busy with"],["calculator","Calculator","Sums"],["screenshot","Screenshot","Pictures of the screen"],["launcher","Hub","Drivers, tools and Windows apps"]
+].map(([i,t,d])=>`<div><img src="img/i/${i==="launcher"?"../logo":i}.svg" alt="" width="52" height="52"><span><h3>${t}</h3><p>${d}</p></span></div>`).join("");
+}</script>
+</body></html>

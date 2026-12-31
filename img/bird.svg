@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset="1" stop-color="#FFB800"/></linearGradient>
+    <linearGradient id="wing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F59E0B"/><stop offset="1" stop-color="#E07B00"/></linearGradient>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#232B38"/><stop offset="1" stop-color="#0E1116"/></linearGradient>
+  </defs>
+  
+  
+  <g id="bird">
+    <!-- tail, body with head, wing, beak, eye -->
+    <path d="M176 330 L70 398 Q62 410 78 410 L214 392 Z" fill="url(#wing)"/>
+    <path d="M136 292 C136 196 214 190 236 168 C250 112 296 92 332 92 C384 92 420 130 420 178 C420 206 412 226 412 252 C412 350 342 412 262 412 C190 412 136 364 136 292 Z" fill="url(#body)"/>
+    <path d="M150 270 C196 236 280 236 318 280 C300 344 232 368 178 352 C158 334 148 306 150 270 Z" fill="url(#wing)"/>
+    <path d="M414 150 L474 178 Q480 184 472 188 L416 206 Q424 178 414 150 Z" fill="#FF7A2F"/>
+    <circle cx="354" cy="162" r="17" fill="#14181F"/><circle cx="360" cy="156" r="5.5" fill="#fff"/>
+  </g>
+</svg>
