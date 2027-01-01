@@ -91,13 +91,13 @@ footer img{width:34px}
 <main id="top">
 <section class="hero"><div class="in">
 <div class="top"><h1>The Linux desktop that opens your Windows software</h1>
-<div><p>Double-click an .exe or .msi and it opens like any other app. Steam, a controller mode and more than twenty apps of its own are already there.</p><a class="btn" href="#download">Get CanaryOS 3.2</a></div></div>
+<div><p>Double-click an .exe or .msi and it opens like any other app. Steam, a controller mode and more than twenty apps of its own are already there.</p><a class="btn" href="#download">Get CanaryOS 4.0.1</a></div></div>
 <img class="shot" src="img/desk.jpg" width="2000" height="1250" alt="The CanaryOS desktop: bar at the top, clock, to-do, calendar and note widgets, a golden wave wallpaper and the dock">
 </div></section>
 
 <section class="band" id="windows"><div class="in">
 <div class="pair"><div><h2>Windows and Mac files open on a double-click</h2>
-<ul class="facts"><li><b>Windows apps</b> run through Proton. Each gets its own private environment, a menu entry and its own icon.</li><li><b>Mac apps are experimental.</b> Apps built on Electron run directly, small ones may work through Darling.</li><li><b>Android apps</b> come from F-Droid, Google Play or an .apk file, on a real Android 13.</li></ul></div>
+<ul class="facts"><li><b>Windows apps</b> run through Proton and share one Windows, so add-ons find the program they belong to. Each gets a menu entry and its own icon.</li><li><b>Mac apps are experimental.</b> Apps built on Electron run directly, small ones may work through Darling.</li><li><b>Android apps</b> come from F-Droid, Google Play or an .apk file, on a real Android 13.</li></ul></div>
 <img class="shot pic" src="img/hub.jpg" loading="lazy" width="1600" height="1133" alt="Canary Hub with buttons for Steam, the Store and opening Windows or Mac software"></div>
 <div class="pair flip"><div><h2>Play from the sofa</h2>
 <ul class="facts"><li><b>Game Mode</b> puts Steam, Epic, GOG, Amazon and Windows games on one full-screen home.</li><li><b>Xbox, PlayStation and Switch controllers</b> connect by cable or Bluetooth.</li><li><b>An overlay in every game</b> has volume, a performance display and a frame limit.</li></ul></div>
@@ -121,12 +121,13 @@ footer img{width:34px}
 <div class="no">
 <div><h3>Valorant, League of Legends</h3><p>Their anti-cheat only accepts real Windows. GTA V plays in story mode, not online.</p></div>
 <div><h3>Adobe Creative Cloud, current Microsoft Office</h3><p>Unreliable in Proton.</p></div>
+<div><h3>Windows VPN apps, drivers and virus scanners</h3><p>They need a part inside Windows itself. For VPNs, use the maker’s Linux app.</p></div>
 <div><h3>Most large Mac apps</h3><p>Final Cut, Logic and Xcode need Apple's own frameworks. Apps made only for Apple silicon do not run.</p></div>
 <div><h3>Apple silicon Macs</h3><p>CanaryOS installs on 64-bit Intel and AMD PCs.</p></div>
 </div></div></section>
 
 <section class="band sun" id="download"><div class="in get">
-<div class="box"><p class="ver">CanaryOS 3.2</p>
+<div class="box"><p class="ver">CanaryOS 4.0.1</p>
 <dl><dt>Size</dt><dd id="size"></dd><dt>Runs on</dt><dd>64-bit Intel and AMD PCs, with or without Secure Boot</dd><dt>Disk</dt><dd>25 GB or more</dd><dt>Graphics</dt><dd>AMD, Intel, and NVIDIA from the GTX 900 series on</dd><dt>Based on</dt><dd>Ubuntu 26.04 LTS</dd><dt>SHA-256</dt><dd id="sum" style="font-size:14px"></dd></dl>
 <a class="btn" id="iso"></a><small id="hint"></small></div>
 <div><h2>Put it on a USB stick</h2>
@@ -139,7 +140,7 @@ footer img{width:34px}
 <footer><div class="in"><img src="img/bird.svg" alt=""><span>CanaryOS</span><span>Windows, Steam, Android and other names belong to their owners.</span></div></footer>
 <script>{
 // Put the public address of the ISO in url; the button switches on by itself.
-const iso={url:"https://drive.google.com/file/d/15AEud4pKMudSfYJTdwo2kbIWRphN-H6z/view",size:"4.7 GB",sha256:"dc76f30cb17dee7125e29ba56920772b78cc6da3f46de80315c51db6b8e6fed9"};
+const iso={url:"https://drive.google.com/file/d/15AEud4pKMudSfYJTdwo2kbIWRphN-H6z/view",size:"4.5 GB",sha256:"dc76f30cb17dee7125e29ba56920772b78cc6da3f46de80315c51db6b8e6fed9"};
 const $=i=>document.getElementById(i);
 $("size").textContent=iso.size;$("sum").textContent=iso.sha256;
 if(iso.url){$("iso").href=iso.url;$("iso").textContent="Download the ISO";$("hint").textContent="Opens Google Drive. Google cannot scan a file this large for viruses and says so; choose Download anyway. Compare the SHA-256 afterwards to be sure the file is complete."}
